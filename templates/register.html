@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register – {{ event.title }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d0f14; --surface: #161920; --border: #252830;
+      --accent: #c8f04a; --text: #e8eaf0; --muted: #6b7080; --tag-bg: #1e2128;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 2.5rem; border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'DM Serif Display', serif; font-size: 1.4rem; }
+    .logo span { color: var(--accent); }
+    .back { color: var(--muted); text-decoration: none; font-size: 0.875rem; }
+    .back:hover { color: var(--text); }
+
+    .container { max-width: 580px; margin: 3rem auto; padding: 0 2rem; }
+
+    .event-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--tag-bg); border: 1px solid var(--border);
+      padding: 0.4rem 1rem; border-radius: 20px;
+      font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem;
+    }
+    .event-pill strong { color: var(--accent); }
+
+    h1 { font-family: 'DM Serif Display', serif; font-size: 2.2rem; letter-spacing: -0.5px; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 2.5rem; }
+
+    .form-group { margin-bottom: 1.4rem; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 0.5rem; }
+    input {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      padding: 0.75rem 1rem; border-radius: 6px; outline: none; transition: border-color 0.2s;
+    }
+    input:focus { border-color: var(--accent); }
+
+    .btn-submit {
+      width: 100%; margin-top: 0.5rem;
+      background: var(--accent); color: #0d0f14;
+      font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.95rem;
+      padding: 0.85rem; border: none; border-radius: 6px; cursor: pointer; transition: opacity 0.2s;
+    }
+    .btn-submit:hover { opacity: 0.85; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">event<span>.</span>mgmt</div>
+  <a href="/" class="back">← Back to events</a>
+</nav>
+
+<div class="container">
+  <div class="event-pill">Registering for <strong>{{ event.title }}</strong></div>
+  <h1>Participant Registration</h1>
+  <p class="subtitle">Fill in your details to register for this event.</p>
+
+  <form method="POST" action="/register/{{ event._id }}">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" name="name" placeholder="e.g. Poojitha J" required/>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" name="email" placeholder="e.g. poojitha@example.com" required/>
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" name="phone" placeholder="e.g. 6281220314" required/>
+    </div>
+    <div class="form-group">
+      <label>College / Organization</label>
+      <input type="text" name="college" placeholder="e.g. BITM Bellary" required/>
+    </div>
+    <button type="submit" class="btn-submit">Confirm Registration</button>
+  </form>
+</div>
+
+</body>
+</html>

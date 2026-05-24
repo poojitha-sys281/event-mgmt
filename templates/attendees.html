@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Attendees – {{ event.title }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d0f14; --surface: #161920; --border: #252830;
+      --accent: #c8f04a; --text: #e8eaf0; --muted: #6b7080;
+      --danger: #ff5c5c; --tag-bg: #1e2128;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 2.5rem; border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'DM Serif Display', serif; font-size: 1.4rem; }
+    .logo span { color: var(--accent); }
+    .back { color: var(--muted); text-decoration: none; font-size: 0.875rem; }
+    .back:hover { color: var(--text); }
+
+    .hero { padding: 2.5rem 2.5rem 2rem; border-bottom: 1px solid var(--border); }
+    .event-tag {
+      display: inline-block; background: var(--tag-bg); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.75rem; padding: 0.2rem 0.7rem;
+      border-radius: 20px; margin-bottom: 0.6rem;
+    }
+    h1 { font-family: 'DM Serif Display', serif; font-size: 2rem; letter-spacing: -0.5px; }
+    .stats {
+      display: flex; gap: 1.5rem; margin-top: 1.2rem; flex-wrap: wrap;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 0.8rem 1.2rem; border-radius: 8px; text-align: center; min-width: 100px;
+    }
+    .stat-num { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--accent); }
+    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .btn-register {
+      display: inline-block; margin-top: 1rem;
+      background: var(--accent); color: #0d0f14; font-weight: 600;
+      font-size: 0.85rem; padding: 0.55rem 1.3rem; border-radius: 6px;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .btn-register:hover { opacity: 0.85; }
+
+    .section { padding: 2rem 2.5rem; }
+    .section-title {
+      font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.8px; color: var(--muted); margin-bottom: 1rem;
+      padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);
+    }
+
+    .attendee-card {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 0.6rem;
+      gap: 1rem;
+    }
+    .attendee-card:hover { background: #1c1f28; }
+
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--accent); color: #0d0f14;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem; flex-shrink: 0;
+    }
+    .avatar.waitlist { background: var(--border); color: var(--muted); }
+
+    .attendee-info { flex: 1; }
+    .attendee-name { font-weight: 600; font-size: 0.95rem; }
+    .attendee-meta { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+
+    .status-badge {
+      font-size: 0.68rem; font-weight: 600; padding: 0.2rem 0.6rem;
+      border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .confirmed  { background: #1a2e0f; color: var(--accent); }
+    .waitlisted { background: #2a2010; color: #f0a84a; }
+
+    .btn-remove {
+      font-size: 0.75rem; color: var(--danger); background: transparent;
+      border: 1px solid #3a1515; padding: 0.3rem 0.7rem; border-radius: 4px;
+      text-decoration: none; transition: opacity 0.15s; white-space: nowrap;
+    }
+    .btn-remove:hover { opacity: 0.7; }
+
+    .empty-state { text-align: center; padding: 3rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">event<span>.</span>mgmt</div>
+  <a href="/" class="back">← Back to events</a>
+</nav>
+
+<div class="hero">
+  <div class="event-tag">{{ event.category }} · {{ event.date }}</div>
+  <h1>{{ event.title }}</h1>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">{{ confirmed|length }}</div>
+      <div class="stat-label">Confirmed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">{{ waitlisted|length }}</div>
+      <div class="stat-label">Waitlisted</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">{{ event.capacity }}</div>
+      <div class="stat-label">Capacity</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">{{ event.capacity - confirmed|length }}</div>
+      <div class="stat-label">Seats Left</div>
+    </div>
+  </div>
+
+  <a href="/register/{{ event._id }}" class="btn-register">+ Register New Participant</a>
+</div>
+
+<!-- CONFIRMED -->
+<div class="section">
+  <div class="section-title">✅ Confirmed ({{ confirmed|length }})</div>
+
+  {% if confirmed %}
+    {% for a in confirmed %}
+    <div class="attendee-card">
+      <div class="avatar">{{ a.name[0].upper() }}</div>
+      <div class="attendee-info">
+        <div class="attendee-name">{{ a.name }}</div>
+        <div class="attendee-meta">{{ a.email }} · {{ a.phone }} · {{ a.college }}</div>
+      </div>
+      <span class="status-badge confirmed">Confirmed</span>
+      <a href="/remove/{{ event._id }}/{{ a._id }}" class="btn-remove"
+         onclick="return confirm('Remove this attendee?')">Remove</a>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">No confirmed attendees yet.</div>
+  {% endif %}
+</div>
+
+<!-- WAITLISTED -->
+{% if waitlisted %}
+<div class="section">
+  <div class="section-title">⏳ Waitlisted ({{ waitlisted|length }})</div>
+  {% for a in waitlisted %}
+  <div class="attendee-card">
+    <div class="avatar waitlist">{{ a.name[0].upper() }}</div>
+    <div class="attendee-info">
+      <div class="attendee-name">{{ a.name }}</div>
+      <div class="attendee-meta">{{ a.email }} · {{ a.phone }} · {{ a.college }}</div>
+    </div>
+    <span class="status-badge waitlisted">Waitlisted</span>
+    <a href="/remove/{{ event._id }}/{{ a._id }}" class="btn-remove"
+       onclick="return confirm('Remove this attendee?')">Remove</a>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+</body>
+</html>
